@@ -1,0 +1,251 @@
+:root {
+  --fg: #1f2933;
+  --muted: #6b7280;
+  --border: #d1d5db;
+  --accent: #2563eb;
+  --bg-head: #f3f4f6;
+  --bg-latest: #eff6ff;
+  --ok: #047857;
+  --warn: #b45309;
+  --err: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1.5rem;
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN",
+    Meiryo, sans-serif;
+  color: var(--fg);
+  line-height: 1.6;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem;
+}
+
+.lead {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+}
+
+code {
+  background: #f3f4f6;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+button {
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+#startBtn:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.count {
+  margin-left: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.status--idle {
+  background: var(--bg-head);
+  color: var(--muted);
+}
+
+.status--watching {
+  background: #ecfdf5;
+  color: var(--ok);
+}
+
+.status--error {
+  background: #fef2f2;
+  color: var(--err);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.5rem 0.7rem;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+th:first-child,
+td:first-child,
+th:nth-child(2),
+td:nth-child(2) {
+  text-align: left;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-head);
+  font-weight: 600;
+  vertical-align: bottom;
+}
+
+th .prop {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* 最新行（先頭に挿入される）を強調 */
+tbody tr:first-child {
+  background: var(--bg-latest);
+}
+
+td.na {
+  color: var(--muted);
+}
+
+.note {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ===== モバイル（ポートレート）: テーブルをカード型に変換 ===== */
+@media (max-width: 640px) {
+  body {
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: 1.25rem;
+  }
+
+  .lead {
+    font-size: 0.9rem;
+  }
+
+  /* ボタンをタップしやすく（横幅いっぱいに広げる） */
+  .controls button {
+    flex: 1 1 auto;
+    padding: 0.6rem 1rem;
+  }
+
+  .count {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  /* 枠線・横スクロールはカード型では不要 */
+  .table-wrap {
+    overflow-x: visible;
+    border: none;
+    border-radius: 0;
+  }
+
+  /* ヘッダを隠し、行・セルをブロック化してカード状に積む */
+  table {
+    font-size: 0.95rem;
+  }
+
+  thead {
+    display: none;
+  }
+
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+    width: 100%;
+  }
+
+  tbody tr {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    padding: 0.25rem 0.75rem;
+  }
+
+  tbody tr:first-child {
+    border-color: var(--accent);
+  }
+
+  /* セルは「項目名 : 値」の 2 カラム表示 */
+  td,
+  td:first-child,
+  td:nth-child(2) {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    text-align: right;
+    white-space: normal;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--bg-head);
+  }
+
+  tbody tr td:last-child {
+    border-bottom: none;
+  }
+
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+    text-align: left;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geolocation API サンプル</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <h1>Geolocation API サンプル</h1>
+    <p class="lead">
+      <code>navigator.geolocation.watchPosition()</code> で位置情報を連続監視し、
+      更新されるたびに <code>GeolocationPosition</code> の全項目を 1 行ずつ追記します。
+    </p>
+
+    <div class="controls">
+      <button id="startBtn" type="button">監視開始</button>
+      <button id="stopBtn" type="button" disabled>監視停止</button>
+      <button id="clearBtn" type="button">行をクリア</button>
+      <button id="exportBtn" type="button">CSVエクスポート</button>
+      <span id="count" class="count">取得件数: 0</span>
+    </div>
+
+    <p id="status" class="status status--idle" role="status" aria-live="polite">
+      待機中です。「監視開始」を押してください。
+    </p>
+
+    <div class="table-wrap">
+      <table id="resultTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>取得時刻<br /><span class="prop">timestamp</span></th>
+            <th>緯度 (度)<br /><span class="prop">coords.latitude</span></th>
+            <th>経度 (度)<br /><span class="prop">coords.longitude</span></th>
+            <th>位置精度 (m)<br /><span class="prop">coords.accuracy</span></th>
+            <th>高度 (m)<br /><span class="prop">coords.altitude</span></th>
+            <th>高度精度 (m)<br /><span class="prop">coords.altitudeAccuracy</span></th>
+            <th>進行方位 (度)<br /><span class="prop">coords.heading</span></th>
+            <th>速度 (m/s)<br /><span class="prop">coords.speed</span></th>
+          </tr>
+        </thead>
+        <tbody id="resultBody">
+          <!-- 行はここに追記されます -->
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">
+      ※ 高度・高度精度・進行方位・速度はデバイス／環境に依存します。
+      PC の Wi-Fi 測位では多くが <code>–</code>（取得不可）になります。
+    </p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
